@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark background matching game.html --bg, so no white flash before the WebView paints. -->
+    <!-- Dark background matching game.html page bg, avoiding a white flash before the WebView paints. -->
     <style name="Theme.PicoboomParty" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
