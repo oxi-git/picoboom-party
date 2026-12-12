@@ -1,0 +1,13 @@
+# Large binaries — not source
+*.apk
+*.xapk
+picolo_x/
+
+# Raw extracted card datasets (regenerable; the built decks live in extracted/partygames/)
+extracted/*.json
+extracted/readable/
+
+# macOS
+.DS_Store
+
+# Android build output handled by android/.gitignore

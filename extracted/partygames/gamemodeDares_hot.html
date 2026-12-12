@@ -1,0 +1,417 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picoboom party · Picoboom · Serata HOT</title><style>
+@page { size: A4 portrait; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --paper: #f4f1e7;
+  --card: #fcfaf4;
+  --ink: #1e1c17;
+  --ink-soft: #726b5c;
+  --line: #ddd6c6;
+  --accent: #1b4d5c;
+}
+html, body { background: var(--paper); }
+body {
+  font-family: "Charter", "Source Serif Pro", "Iowan Old Style", Georgia, serif;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- CARD SHEET ---------- */
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  padding: 9mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6mm;
+  page-break-after: always;
+  position: relative;
+}
+.sheet:last-child { page-break-after: auto; }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5.2mm 5mm 4.4mm;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--card);
+  /* hairline "tessera" + angolo tagliato in alto a destra */
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 0.4mm var(--card), inset 0 0 0 0.6mm rgba(0,0,0,0);
+}
+/* striscia accento a sinistra */
+.card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2mm;
+  background: var(--accent);
+  border-radius: 4px 0 0 4px;
+}
+.card .band {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding-left: 1.2mm;
+  font-family: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 6pt; letter-spacing: 1.6px; text-transform: uppercase;
+  color: var(--accent);
+}
+.card .band .num { font-weight: 600; letter-spacing: .5px; color: var(--ink-soft); font-size: 6.5pt; }
+.card .text {
+  flex: 1; display: flex; align-items: center; padding-left: 1.2mm;
+  font-size: 15.5pt; line-height: 1.22; font-weight: 500; letter-spacing: -.2px;
+  text-wrap: balance; hyphens: none; color: var(--ink);
+  position: relative; z-index: 1;
+}
+.card .text.long  { font-size: 12.4pt; }
+.card .text.xlong { font-size: 10.4pt; }
+.card .glyph {
+  position: absolute; right: -3mm; bottom: 3mm;
+  font-size: 74pt; line-height: 1; font-weight: 500;
+  color: var(--accent); opacity: .06; z-index: 0; pointer-events: none;
+}
+.card .foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-left: 1.2mm;
+  font-family: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 5.4pt; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-soft);
+}
+.card .dots { display: flex; gap: 2.2px; }
+.card .dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--accent); display: block; opacity: .8; }
+
+/* 18+ */
+.card .adult {
+  position: absolute; top: 5mm; right: 5mm; z-index: 2;
+  font-family: "Golos Text", Arial, sans-serif; font-weight: 700; font-size: 5.6pt;
+  background: var(--accent); color: #fff;
+  padding: 1mm 1.8mm; border-radius: 2px; letter-spacing: 1px;
+}
+
+/* ---------- COVER ---------- */
+.cover {
+  page-break-after: always;
+  width: 210mm; height: 297mm;
+  background: var(--ink);
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+  padding: 26mm 24mm 22mm;
+  display: flex; flex-direction: column;
+}
+/* grande forma accento a destra */
+.cover .shade {
+  position: absolute; top: 0; right: 0; width: 62mm; height: 100%;
+  background: var(--accent);
+}
+.cover .glyph {
+  position: absolute; right: 6mm; bottom: 34mm;
+  font-size: 190pt; line-height: 1; color: #fff; opacity: .12; font-weight: 500;
+}
+.cover .top { position: relative; z-index: 2; }
+.cover .kicker {
+  font-family: "Golos Text", Arial, sans-serif; font-weight: 700;
+  font-size: 8.5pt; letter-spacing: 3.4px; text-transform: uppercase;
+  color: #fff; opacity: .72;
+}
+.cover h1 {
+  position: relative; z-index: 2;
+  font-size: 78pt; line-height: .9; font-weight: 500; letter-spacing: -2px;
+  margin-top: 14mm; max-width: 120mm;
+  color: var(--paper);
+}
+.cover .sub {
+  position: relative; z-index: 2;
+  font-size: 16pt; line-height: 1.42; margin-top: 9mm; max-width: 108mm;
+  color: #e9e4d6;
+}
+.cover .spacer { flex: 1; }
+.cover .foot { position: relative; z-index: 2; max-width: 132mm; }
+.cover .rule { height: 1px; background: #4a473e; margin-bottom: 5mm; }
+.cover .meta {
+  font-family: "Golos Text", Arial, sans-serif; font-size: 7.5pt;
+  letter-spacing: 1.2px; text-transform: uppercase; color: #bdb6a4;
+  display: flex; gap: 9mm; flex-wrap: wrap;
+}
+/* badge gioco in alto a destra sopra la forma */
+.cover .badge {
+  position: absolute; top: 26mm; right: 24mm; z-index: 3; text-align: right;
+  width: 58mm;
+  font-family: "Golos Text", Arial, sans-serif; text-transform: uppercase;
+  color: #fff;
+}
+.cover .badge .n { font-size: 20pt; font-weight: 700; line-height: 1.02; letter-spacing: -.5px; }
+.cover .badge .t { font-size: 6.2pt; letter-spacing: 2.2px; margin-top: 2.4mm; opacity: .82; }
+.cover.hot .badge .n { font-size: 34pt; letter-spacing: -1px; }
+</style></head><body>
+<div class="cover hot" style="--accent:#7A1F3D">
+  <div class="shade"></div>
+  <div class="glyph">♥</div>
+  <div class="badge"><div class="n">18+</div><div class="t">carte piccanti</div></div>
+  <div class="top">
+    <div class="kicker">Picoboom · Serata HOT</div>
+    <h1>Obblighi</h1>
+    <div class="sub">Obblighi bollenti. Tieniti stretti i vicini. 18+.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta"><span>36 carte</span><span>stampa A4 · ritaglia sulle linee</span><span>picoboom.party</span></div>
+  </div>
+</div><div class="sheet">
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">01</span></div>
+      <div class="text">Togliti un vestito</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">02</span></div>
+      <div class="text">Togliti due indumenti che indossi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">03</span></div>
+      <div class="text">Dai un bacio sulla guancia alla persona alla tua destra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">04</span></div>
+      <div class="text">Dai un bacio sulla guancia a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">05</span></div>
+      <div class="text">Andresti a letto con la persona alla tua destra?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">06</span></div>
+      <div class="text">Andresti a letto con un giocatore a tua scelta?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">07</span></div>
+      <div class="text">Dai un soprannome hot alla persona alla tua sinistra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">08</span></div>
+      <div class="text">Dai un soprannome hot a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">09</span></div>
+      <div class="text">Fai il flirty wink che usi per rimorchiare</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">10</span></div>
+      <div class="text">Fai un complimento sexy alla persona di fronte a te</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">11</span></div>
+      <div class="text">Fai un complimento sexy a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">12</span></div>
+      <div class="text long">Sussurra qualcosa di spinto alla persona alla tua sinistra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">13</span></div>
+      <div class="text">Sussurra qualcosa di spinto a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">14</span></div>
+      <div class="text long">Tieni la mano della persona alla tua destra fino alla prossima bomba</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">15</span></div>
+      <div class="text long">Tieni la mano di un giocatore a tua scelta fino alla prossima bomba</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">16</span></div>
+      <div class="text long">Mettiti in ginocchio e prega la persona alla tua sinistra di darti una pacca sul culo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">17</span></div>
+      <div class="text long">La persona alla tua destra ti dà una pacca sul culo e tu la ringrazi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">18</span></div>
+      <div class="text long">Un giocatore a tua scelta ti dà una pacca sul culo e tu lo/a ringrazi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">19</span></div>
+      <div class="text">Fai il tuo sguardo provocante</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">20</span></div>
+      <div class="text">Togliti la maglietta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">21</span></div>
+      <div class="text">Bacia la persona alla tua destra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">22</span></div>
+      <div class="text">Bacia un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">23</span></div>
+      <div class="text">Bacia il collo della persona alla tua sinistra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">24</span></div>
+      <div class="text">Mettiti un cubetto di ghiaccio nelle mutande</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">25</span></div>
+      <div class="text long">Bacia ovunque la persona alla tua sinistra tranne che sulle labbra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">26</span></div>
+      <div class="text long">Bacia ovunque un giocatore a tua scelta tranne che sulle labbra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">27</span></div>
+      <div class="text">La persona alla tua sinistra ti deve toccare il culo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">28</span></div>
+      <div class="text">Un giocatore a tua scelta ti deve toccare il culo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">29</span></div>
+      <div class="text long">Morditi il labbro in modo provocante per la persona alla tua sinistra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">30</span></div>
+      <div class="text long">Morditi il labbro in modo provocante per un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">31</span></div>
+      <div class="text">Fai vedere a tutti il tuo culo per un secondo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">32</span></div>
+      <div class="text">Lecca il collo della persona alla tua destra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">33</span></div>
+      <div class="text">Lecca il collo di un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">34</span></div>
+      <div class="text">Mostra a tutti la tua posa più sexy</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">35</span></div>
+      <div class="text">Mordi l&#x27;orecchio della persona alla tua sinistra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#7A1F3D">
+      <span class="adult">18+</span>
+      <div class="glyph">♥</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">36</span></div>
+      <div class="text">Mordi l&#x27;orecchio di un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div></body></html>

@@ -1,0 +1,2208 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picoboom party · Picoboom · Serata completa</title><style>
+@page { size: A4 portrait; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --paper: #f4f1e7;
+  --card: #fcfaf4;
+  --ink: #1e1c17;
+  --ink-soft: #726b5c;
+  --line: #ddd6c6;
+  --accent: #1b4d5c;
+}
+html, body { background: var(--paper); }
+body {
+  font-family: "Charter", "Source Serif Pro", "Iowan Old Style", Georgia, serif;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- CARD SHEET ---------- */
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  padding: 9mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6mm;
+  page-break-after: always;
+  position: relative;
+}
+.sheet:last-child { page-break-after: auto; }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5.2mm 5mm 4.4mm;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--card);
+  /* hairline "tessera" + angolo tagliato in alto a destra */
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 0.4mm var(--card), inset 0 0 0 0.6mm rgba(0,0,0,0);
+}
+/* striscia accento a sinistra */
+.card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2mm;
+  background: var(--accent);
+  border-radius: 4px 0 0 4px;
+}
+.card .band {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding-left: 1.2mm;
+  font-family: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: 6pt; letter-spacing: 1.6px; text-transform: uppercase;
+  color: var(--accent);
+}
+.card .band .num { font-weight: 600; letter-spacing: .5px; color: var(--ink-soft); font-size: 6.5pt; }
+.card .text {
+  flex: 1; display: flex; align-items: center; padding-left: 1.2mm;
+  font-size: 15.5pt; line-height: 1.22; font-weight: 500; letter-spacing: -.2px;
+  text-wrap: balance; hyphens: none; color: var(--ink);
+  position: relative; z-index: 1;
+}
+.card .text.long  { font-size: 12.4pt; }
+.card .text.xlong { font-size: 10.4pt; }
+.card .glyph {
+  position: absolute; right: -3mm; bottom: 3mm;
+  font-size: 74pt; line-height: 1; font-weight: 500;
+  color: var(--accent); opacity: .06; z-index: 0; pointer-events: none;
+}
+.card .foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-left: 1.2mm;
+  font-family: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 5.4pt; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-soft);
+}
+.card .dots { display: flex; gap: 2.2px; }
+.card .dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--accent); display: block; opacity: .8; }
+
+/* 18+ */
+.card .adult {
+  position: absolute; top: 5mm; right: 5mm; z-index: 2;
+  font-family: "Golos Text", Arial, sans-serif; font-weight: 700; font-size: 5.6pt;
+  background: var(--accent); color: #fff;
+  padding: 1mm 1.8mm; border-radius: 2px; letter-spacing: 1px;
+}
+
+/* ---------- COVER ---------- */
+.cover {
+  page-break-after: always;
+  width: 210mm; height: 297mm;
+  background: var(--ink);
+  color: var(--paper);
+  position: relative;
+  overflow: hidden;
+  padding: 26mm 24mm 22mm;
+  display: flex; flex-direction: column;
+}
+/* grande forma accento a destra */
+.cover .shade {
+  position: absolute; top: 0; right: 0; width: 62mm; height: 100%;
+  background: var(--accent);
+}
+.cover .glyph {
+  position: absolute; right: 6mm; bottom: 34mm;
+  font-size: 190pt; line-height: 1; color: #fff; opacity: .12; font-weight: 500;
+}
+.cover .top { position: relative; z-index: 2; }
+.cover .kicker {
+  font-family: "Golos Text", Arial, sans-serif; font-weight: 700;
+  font-size: 8.5pt; letter-spacing: 3.4px; text-transform: uppercase;
+  color: #fff; opacity: .72;
+}
+.cover h1 {
+  position: relative; z-index: 2;
+  font-size: 78pt; line-height: .9; font-weight: 500; letter-spacing: -2px;
+  margin-top: 14mm; max-width: 120mm;
+  color: var(--paper);
+}
+.cover .sub {
+  position: relative; z-index: 2;
+  font-size: 16pt; line-height: 1.42; margin-top: 9mm; max-width: 108mm;
+  color: #e9e4d6;
+}
+.cover .spacer { flex: 1; }
+.cover .foot { position: relative; z-index: 2; max-width: 132mm; }
+.cover .rule { height: 1px; background: #4a473e; margin-bottom: 5mm; }
+.cover .meta {
+  font-family: "Golos Text", Arial, sans-serif; font-size: 7.5pt;
+  letter-spacing: 1.2px; text-transform: uppercase; color: #bdb6a4;
+  display: flex; gap: 9mm; flex-wrap: wrap;
+}
+/* badge gioco in alto a destra sopra la forma */
+.cover .badge {
+  position: absolute; top: 26mm; right: 24mm; z-index: 3; text-align: right;
+  width: 58mm;
+  font-family: "Golos Text", Arial, sans-serif; text-transform: uppercase;
+  color: #fff;
+}
+.cover .badge .n { font-size: 20pt; font-weight: 700; line-height: 1.02; letter-spacing: -.5px; }
+.cover .badge .t { font-size: 6.2pt; letter-spacing: 2.2px; margin-top: 2.4mm; opacity: .82; }
+.cover.hot .badge .n { font-size: 34pt; letter-spacing: -1px; }
+</style></head><body>
+<div class="cover" style="--accent:#1B4D5C">
+  <div class="shade"></div>
+  <div class="glyph">?</div>
+  <div class="badge"><div class="n">Verità</div><div class="t">picoboom party</div></div>
+  <div class="top">
+    <div class="kicker">Picoboom · Serata completa</div>
+    <h1>Verità</h1>
+    <div class="sub">Confessa. Senza bugie, senza filtri. Pesca una verità e rispondi davanti a tutti.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta"><span>45 carte</span><span>stampa A4 · ritaglia sulle linee</span><span>picoboom.party</span></div>
+  </div>
+</div><div class="sheet">
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">01</span></div>
+      <div class="text">Confessa qualcosa di stupido che hai fatto di recente.</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">02</span></div>
+      <div class="text">Descrivi te stesso in cinque parole!</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">03</span></div>
+      <div class="text long">Ti è mai capitato di dover andare al bagno ma non ci sei arrivato/a in tempo?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">04</span></div>
+      <div class="text">Hai mai detto una cattiveria su uno/a dei presenti?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">05</span></div>
+      <div class="text xlong">Se un giorno, svegliandoti, scoprissi di essere invisibile, qual è la prima cosa che faresti?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">06</span></div>
+      <div class="text">Qual è il peggiore incubo che tu abbia mai fatto?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">07</span></div>
+      <div class="text">Qual è la tua più grande paura?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">08</span></div>
+      <div class="text long">Qual è stato il momento più imbarazzante della tua vita?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">09</span></div>
+      <div class="text long">Racconta di quando intorno a te qualcuno si è accorto che avevi scoreggiato.</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">10</span></div>
+      <div class="text">Hai bullizzato?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">11</span></div>
+      <div class="text long">Hai mai pensato di provare una droga ma non hai avuto il coraggio di farlo?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">12</span></div>
+      <div class="text">Se dovessi uccidere qualcuno, chi sarebbe?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">13</span></div>
+      <div class="text long">Quale caratteristica del giocatore alla tua destra ti piace di meno?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">14</span></div>
+      <div class="text">Chi è il tuo amico o amica più brutto/a?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">15</span></div>
+      <div class="text">Chi è il tuo peggior nemico?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">16</span></div>
+      <div class="text">Quale paura non ti fa dormire la notte?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">17</span></div>
+      <div class="text">Qual è il peccato più grave che tu abbia mai commesso?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">18</span></div>
+      <div class="text">Ti sei mai fatto/a la cacca addosso da grande?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">19</span></div>
+      <div class="text">Qual è il tuo segreto più profondo e oscuro?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">20</span></div>
+      <div class="text">Hai mai rubato?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">21</span></div>
+      <div class="text">Hai mai stalkerato qualcuno/a? Chi era?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">22</span></div>
+      <div class="text">Chi ti piace di meno tra i presenti?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">23</span></div>
+      <div class="text">Hai mai rubato qualcosa a un vicino di casa?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">24</span></div>
+      <div class="text">Se potessi avere qualsiasi cosa, cosa vorresti?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">25</span></div>
+      <div class="text xlong">Se tu e un&#x27;altra persona foste gli unici rimasti vivi sulla terra, chi vorresti che fosse questa persona?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">26</span></div>
+      <div class="text long">Se potessi scegliere un superpotere, quale sarebbe e perché?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">27</span></div>
+      <div class="text long">Se vincessi cento milioni di euro alla lotteria, come li spenderesti?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">28</span></div>
+      <div class="text xlong">Faresti lasciare una coppia se questo significasse poter finalmente uscire con la persona dei tuoi sogni?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">29</span></div>
+      <div class="text">Per chi provi molta invidia o gelosia?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">30</span></div>
+      <div class="text long">Svela qualcosa che hai fatto e di cui ti vergogni molto.</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">31</span></div>
+      <div class="text long">Qual è la domanda che non vorresti ti facessero in questo gioco?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">32</span></div>
+      <div class="text">Qual è stata l&#x27;idea peggiore che tu abbia mai avuto?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">33</span></div>
+      <div class="text long">In quale sport ti piacerebbe essere un/un&#x27; atleta professionista?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">34</span></div>
+      <div class="text long">Qual è il periodo più lungo che hai passato senza lavarti?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">35</span></div>
+      <div class="text">A cosa stai pensando adesso?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">36</span></div>
+      <div class="text">Cosa ti dà veramente fastidio?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">37</span></div>
+      <div class="text">Racconta l&#x27;ultimo sogno a occhi aperti che hai fatto.</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">38</span></div>
+      <div class="text">Qual è il sogno più strano che tu abbia mai fatto?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">39</span></div>
+      <div class="text long">Qual è la cosa più imbarazzante che ti sia mai successa in pubblico?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">40</span></div>
+      <div class="text">Qual è il tuo vizio più schifoso?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">41</span></div>
+      <div class="text">Qual è il regalo più brutto che hai fatto?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">42</span></div>
+      <div class="text">Sei scappato/a da un ristorante senza pagare il conto?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">43</span></div>
+      <div class="text long">Quand&#x27;è stata l&#x27;ultima volta che hai sbirciato le chat di qualcuno?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">44</span></div>
+      <div class="text">Qual è stato il giorno migliore della tua vita?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1B4D5C">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>VERITÀ</span><span class="num">45</span></div>
+      <div class="text long">Con chi tra i presenti non vorresti mai rimanere bloccato/a in ascensore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div>
+<div class="cover" style="--accent:#B4471F">
+  <div class="shade"></div>
+  <div class="glyph">!</div>
+  <div class="badge"><div class="n">Obblighi</div><div class="t">picoboom party</div></div>
+  <div class="top">
+    <div class="kicker">Picoboom · Serata completa</div>
+    <h1>Obblighi</h1>
+    <div class="sub">Non puoi rifiutare. Se non lo fai, bevi o paghi pegno.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta"><span>45 carte</span><span>stampa A4 · ritaglia sulle linee</span><span>picoboom.party</span></div>
+  </div>
+</div><div class="sheet">
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">01</span></div>
+      <div class="text">Fai un selfie con la persona alla tua sinistra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">02</span></div>
+      <div class="text">Fai un selfie con un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">03</span></div>
+      <div class="text">Fai lo spelling di &quot;Picoboom&quot; al contrario</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">04</span></div>
+      <div class="text">Togliti le scarpe</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">05</span></div>
+      <div class="text">La persona alla tua destra deve disegnarti sulla faccia</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">06</span></div>
+      <div class="text long">Un giocatore a tua scelta deve scriverti o disegnarti sulla fronte</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">07</span></div>
+      <div class="text">Canta la nota più alta che puoi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">08</span></div>
+      <div class="text">Canta la nota più bassa che puoi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">09</span></div>
+      <div class="text">Toccati le dita dei piedi senza piegare le gambe</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">10</span></div>
+      <div class="text">Fatti la riga in mezzo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">11</span></div>
+      <div class="text long">Di&#x27; la prima cosa che ti viene in mente sulla persona alla tua sinistra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">12</span></div>
+      <div class="text long">Di&#x27; la prima parola che ti viene in mente pensando a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">13</span></div>
+      <div class="text">Fai 5 squat</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">14</span></div>
+      <div class="text long">Fai un complimento imbarazzante alla persona davanti a te</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">15</span></div>
+      <div class="text long">Fai un complimento super imbarazzante a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">16</span></div>
+      <div class="text">Batti il cinque a ogni giocatore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">17</span></div>
+      <div class="text">Fai un selfie di gruppo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">18</span></div>
+      <div class="text">Fai la tua risata malefica</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">19</span></div>
+      <div class="text">Grida la prima parolaccia che ti viene in mente</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">20</span></div>
+      <div class="text">Sposta i capelli in modo teatrale</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">21</span></div>
+      <div class="text">Fai una mossa di danza vista su TikTok</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">22</span></div>
+      <div class="text">Imita il tuo animale preferito</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">23</span></div>
+      <div class="text">Fai una risata finta finché qualcuno non si unisce a te</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">24</span></div>
+      <div class="text">Scambia le scarpe con la persona alla tua destra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">25</span></div>
+      <div class="text">Scambia le scarpe con un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">26</span></div>
+      <div class="text long">Stai in equilibrio su un piede finché non ti capita la bomba per tre volte</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">27</span></div>
+      <div class="text">Fai 5 piegamenti</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">28</span></div>
+      <div class="text">Fai la mossa che faresti sulla passerella a una sfilata</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">29</span></div>
+      <div class="text">Dai un abbraccio alla persona alla tua sinistra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">30</span></div>
+      <div class="text">Abbraccia un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">31</span></div>
+      <div class="text">Scambiati di posto con la persona di fronte a te</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">32</span></div>
+      <div class="text">Scambiati di posto con un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">33</span></div>
+      <div class="text long">Fai un panino invisibile e passalo alla persona alla tua destra</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">34</span></div>
+      <div class="text long">Fai un panino invisibile e passalo a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">35</span></div>
+      <div class="text">Fai 5 jumping jack</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">36</span></div>
+      <div class="text long">Fai alla persona alla tua sinistra il tuo miglior &quot;bombastic side-eye&quot;</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">37</span></div>
+      <div class="text long">Fai a un giocatore a tua scelta il tuo &quot;bombastic side-eye&quot;</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">38</span></div>
+      <div class="text long">Canta, invece di parlare, finché non esplode la prossima bomba</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">39</span></div>
+      <div class="text">Fai una faccia buffa</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">40</span></div>
+      <div class="text">Scambiati di posto con il giocatore più basso</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">41</span></div>
+      <div class="text">Scambiati di posto con il giocatore più alto</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">42</span></div>
+      <div class="text">Canta il ritornello della canzone de &quot;Il re leone&quot;</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">43</span></div>
+      <div class="text">Imita un gatto</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">44</span></div>
+      <div class="text">Imita la persona di fronte a te</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#B4471F">
+      
+      <div class="glyph">!</div>
+      <div class="band"><span>OBBLIGHI</span><span class="num">45</span></div>
+      <div class="text">Fai un&#x27;imitazione di un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div>
+<div class="cover" style="--accent:#3D5A2E">
+  <div class="shade"></div>
+  <div class="glyph">◉</div>
+  <div class="badge"><div class="n">Passa la Bomba</div><div class="t">picoboom party</div></div>
+  <div class="top">
+    <div class="kicker">Picoboom · Serata completa</div>
+    <h1>Passa la Bomba</h1>
+    <div class="sub">Palla la bomba e dì chi è il più... adatto. Colui che regge la bomba perde.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta"><span>36 carte</span><span>stampa A4 · ritaglia sulle linee</span><span>picoboom.party</span></div>
+  </div>
+</div><div class="sheet">
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">01</span></div>
+      <div class="text">Racconta le storie migliori</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">02</span></div>
+      <div class="text">È sempre in ritardo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">03</span></div>
+      <div class="text">Ride più forte</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">04</span></div>
+      <div class="text">Ha i capelli più belli</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">05</span></div>
+      <div class="text">È sempre al telefono</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">06</span></div>
+      <div class="text">Fa ridere tutti</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">07</span></div>
+      <div class="text">Ha lo stile migliore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">08</span></div>
+      <div class="text">Perde sempre il telefono</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">09</span></div>
+      <div class="text">Si perde anche con Google Maps</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">10</span></div>
+      <div class="text">Fa più selfie</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">11</span></div>
+      <div class="text">Passa più tempo al telefono</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">12</span></div>
+      <div class="text">Rovina ogni sorpresa</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">13</span></div>
+      <div class="text">Sa sempre gli ultimi gossip</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">14</span></div>
+      <div class="text">Si addormenta per primo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">15</span></div>
+      <div class="text">È sempre ottimista</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">16</span></div>
+      <div class="text">Dimentica subito i nomi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">17</span></div>
+      <div class="text">NON mantiene mai la calma nei momenti difficili</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">18</span></div>
+      <div class="text">Odia il proprio lavoro</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">19</span></div>
+      <div class="text">Vuole piacere a tutti</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">20</span></div>
+      <div class="text">Ha il telefono sempre scarico</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">21</span></div>
+      <div class="text">Piange guardando i film</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">22</span></div>
+      <div class="text">Ha sempre le cuffiette</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">23</span></div>
+      <div class="text">Parla al suo cane come a un umano</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">24</span></div>
+      <div class="text">Canta sotto la doccia</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">25</span></div>
+      <div class="text">Chiede il WiFi appena arriva da qualche parte</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">26</span></div>
+      <div class="text">Non sa mai che giorno è</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">27</span></div>
+      <div class="text">Scrive “sto arrivando” quando è ancora a casa</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">28</span></div>
+      <div class="text">Il più lamentoso</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">29</span></div>
+      <div class="text">Drama queen</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">30</span></div>
+      <div class="text">Guastafeste</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">31</span></div>
+      <div class="text">Usa troppo le emoji</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">32</span></div>
+      <div class="text">È sempre in modalità &quot;non disturbare&quot;</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">33</span></div>
+      <div class="text">Ha la peggior FOMO</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">34</span></div>
+      <div class="text">Ghosta la gente</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">35</span></div>
+      <div class="text">Ci mette un’ora a raccontare una storia</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#3D5A2E">
+      
+      <div class="glyph">◉</div>
+      <div class="band"><span>PASSA LA BOMBA</span><span class="num">36</span></div>
+      <div class="text">Corregge sempre la grammatica</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div>
+<div class="cover" style="--accent:#4A3A78">
+  <div class="shade"></div>
+  <div class="glyph">3</div>
+  <div class="badge"><div class="n">Nomina 3</div><div class="t">picoboom party</div></div>
+  <div class="top">
+    <div class="kicker">Picoboom · Serata completa</div>
+    <h1>Nomina 3</h1>
+    <div class="sub">Nomina tre cose della categoria prima che scada il tempo. Catene di parole.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta"><span>36 carte</span><span>stampa A4 · ritaglia sulle linee</span><span>picoboom.party</span></div>
+  </div>
+</div><div class="sheet">
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">01</span></div>
+      <div class="text">Cose che si trovano in cucina</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">02</span></div>
+      <div class="text">Capi di abbigliamento</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">03</span></div>
+      <div class="text">Posti per prendere il sole</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">04</span></div>
+      <div class="text">Motivi per chiedere scusa</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">05</span></div>
+      <div class="text">Cose che le persone dovrebbero fare più spesso</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">06</span></div>
+      <div class="text">Cose tonde</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">07</span></div>
+      <div class="text">Cose che possono volare</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">08</span></div>
+      <div class="text">Cose che galleggiano in acqua</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">09</span></div>
+      <div class="text">Cose che ti fanno sentire bene</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">10</span></div>
+      <div class="text">Tra i posti peggiori in cui rimanere bloccati per ore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">11</span></div>
+      <div class="text">Bugie che la gente dice spesso</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">12</span></div>
+      <div class="text">Mezzi di trasporto</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">13</span></div>
+      <div class="text">Cose stupide per cui la gente spende soldi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">14</span></div>
+      <div class="text">Videogiochi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">15</span></div>
+      <div class="text">Regali brutti</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">16</span></div>
+      <div class="text">Lavori</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">17</span></div>
+      <div class="text">Animali che depongono le uova</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">18</span></div>
+      <div class="text">Cose che non dovresti fare in biblioteca</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">19</span></div>
+      <div class="text">Cose che si trovano in bagno</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">20</span></div>
+      <div class="text">Cattive abitudini</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">21</span></div>
+      <div class="text">Serie Netflix</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">22</span></div>
+      <div class="text">Marche di sneakers</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">23</span></div>
+      <div class="text">Film romantici</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">24</span></div>
+      <div class="text">Cibi spazzatura</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">25</span></div>
+      <div class="text">Personaggi dei cartoni animati</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">26</span></div>
+      <div class="text">Pregi di un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">27</span></div>
+      <div class="text">Cose che darebbero fastidio a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">28</span></div>
+      <div class="text">Cose in cui un giocatore a tua scelta è bravo/a</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">29</span></div>
+      <div class="text">Cose che non diresti mai a un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">30</span></div>
+      <div class="text">Celebrità che ti piacerebbe incontrare</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">31</span></div>
+      <div class="text">Animali dello zoo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">32</span></div>
+      <div class="text">Modi per rimanere in salute</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">33</span></div>
+      <div class="text">Generi musicali</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">34</span></div>
+      <div class="text">Cose che non faresti mai</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">35</span></div>
+      <div class="text">Cose che sono gialle</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#4A3A78">
+      
+      <div class="glyph">3</div>
+      <div class="band"><span>NOMINA 3</span><span class="num">36</span></div>
+      <div class="text">Cose che sono verdi</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div>
+<div class="cover" style="--accent:#1F4E6B">
+  <div class="shade"></div>
+  <div class="glyph">▮</div>
+  <div class="badge"><div class="n">Mima</div><div class="t">picoboom party</div></div>
+  <div class="top">
+    <div class="kicker">Picoboom · Serata completa</div>
+    <h1>Mima</h1>
+    <div class="sub">Mima la parola senza dirla. I tuoi compagni devono indovinare.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta"><span>36 carte</span><span>stampa A4 · ritaglia sulle linee</span><span>picoboom.party</span></div>
+  </div>
+</div><div class="sheet">
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">01</span></div>
+      <div class="text">Selfie</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">02</span></div>
+      <div class="text">Starnuto</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">03</span></div>
+      <div class="text">Fuochi d&#x27;artificio</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">04</span></div>
+      <div class="text">Spaghetti</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">05</span></div>
+      <div class="text">Fantasma</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">06</span></div>
+      <div class="text">Bacchette</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">07</span></div>
+      <div class="text">Ragnatela</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">08</span></div>
+      <div class="text">Spazzatura</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">09</span></div>
+      <div class="text">Abbronzatura spray</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">10</span></div>
+      <div class="text">Sonnambulo</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">11</span></div>
+      <div class="text">Banana</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">12</span></div>
+      <div class="text">Vincere alla lotteria</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">13</span></div>
+      <div class="text">Cimitero</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">14</span></div>
+      <div class="text">Primo bacio</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">15</span></div>
+      <div class="text">Spavento improvviso</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">16</span></div>
+      <div class="text">Escape room</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">17</span></div>
+      <div class="text">Far cadere un drink</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">18</span></div>
+      <div class="text">Peppa pig</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">19</span></div>
+      <div class="text">Solletico</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">20</span></div>
+      <div class="text">Andare nel panico</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">21</span></div>
+      <div class="text">Lampada</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">22</span></div>
+      <div class="text">Tostapane</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">23</span></div>
+      <div class="text">Caricabatterie</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">24</span></div>
+      <div class="text">Balletto</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">25</span></div>
+      <div class="text">Un giocatore a tua scelta</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">26</span></div>
+      <div class="text">Dentista</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">27</span></div>
+      <div class="text">Sorpresa</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">28</span></div>
+      <div class="text">Dinosauro</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">29</span></div>
+      <div class="text">Torta di compleanno</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">30</span></div>
+      <div class="text">Montagne russe</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">31</span></div>
+      <div class="text">Spazzolino</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">32</span></div>
+      <div class="text">Vulcano</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">33</span></div>
+      <div class="text">Tavola da surf</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">34</span></div>
+      <div class="text">Ballare</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">35</span></div>
+      <div class="text">Cat café</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#1F4E6B">
+      
+      <div class="glyph">▮</div>
+      <div class="band"><span>MIMA!</span><span class="num">36</span></div>
+      <div class="text">Lento (ballo)</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div>
+<div class="cover" style="--accent:#8A5A1E">
+  <div class="shade"></div>
+  <div class="glyph">◆</div>
+  <div class="badge"><div class="n">Picolo</div><div class="t">picoboom party</div></div>
+  <div class="top">
+    <div class="kicker">Picoboom · Serata completa</div>
+    <h1>Picolo</h1>
+    <div class="sub">Le regole di Picolo: azioni, sfide e penalità. Chi non gioca, beve o paga pegno.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta"><span>45 carte</span><span>stampa A4 · ritaglia sulle linee</span><span>picoboom.party</span></div>
+  </div>
+</div><div class="sheet">
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">01</span></div>
+      <div class="text xlong">Un giocatore, parla di qualcosa che non hai MAI fatto, quelli che lo hanno già fatto ricevono una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">02</span></div>
+      <div class="text">Onore a un giocatore che distribuisce una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">03</span></div>
+      <div class="text">Un giocatore riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">04</span></div>
+      <div class="text long">Un giocatore indica il mese di nascita di un altro giocatore o riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">05</span></div>
+      <div class="text">Un giocatore si toglie un vestito o riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">06</span></div>
+      <div class="text xlong">Un giocatore, lecca l’avambraccio del(la) tuo(a) vicino(a) a sinistra o ricevi una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">07</span></div>
+      <div class="text long">Un giocatore racconta una barzelletta o ricevi una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">08</span></div>
+      <div class="text">Un giocatore riceve una penalità da un altro giocatore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">09</span></div>
+      <div class="text xlong">Un giocatore, se conosci un po’ un altro giocatore dagli(dalle) un bacio o ricevi una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">10</span></div>
+      <div class="text xlong">Un giocatore, se conosci un po’ un altro giocatore vai a leccargli(le) la guancia o ricevi una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">11</span></div>
+      <div class="text long">Un giocatore, o dai un bacio a un altro giocatore oppure lui o lei riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">12</span></div>
+      <div class="text xlong">Un giocatore, rispondi a una domanda tabù scelta da un altro giocatore, oppure fai la figura del pollo e ricevi la massima penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">13</span></div>
+      <div class="text long">Un giocatore, sfida chi vuoi alla guerra dei pollici, chi perde riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">14</span></div>
+      <div class="text xlong">Un giocatore e un altro giocatore si guardano dritto negli occhi, il(la) primo(a) a sbattere le palpebre riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">15</span></div>
+      <div class="text long">Un giocatore definisce il numero di penalità che vuole che riceva un altro giocatore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">16</span></div>
+      <div class="text">L’ultimo giocatore che si alza riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">17</span></div>
+      <div class="text long">Un giocatore, dà una penalità a un altro giocatore o una penalità a un altro giocatore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">18</span></div>
+      <div class="text xlong">Un giocatore decide: o un altro giocatore distribuisce una penalità, oppure un altro giocatore distribuisce una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">19</span></div>
+      <div class="text">Un giocatore riceve una penalità e ne distribuisce una</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">20</span></div>
+      <div class="text long">Un giocatore, la prossima persona che guardi negli occhi riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">21</span></div>
+      <div class="text long">Il primo o la prima che si toglie 2 vestiti distribuisce una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">22</span></div>
+      <div class="text long">Il primo giocatore che si leccherà il gomito distribuisce 100 penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">23</span></div>
+      <div class="text xlong">Un giocatore e un altro giocatore si mettono d’accordo per dare una penalità ad una sola persona</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">24</span></div>
+      <div class="text long">Un giocatore, fai vedere le ultime 5 foto del tuo cellulare o ricevi una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">25</span></div>
+      <div class="text xlong">Un giocatore lascia a un altro giocatore il libero accesso al suo profilo Instagram per 2 minuti o riceve la massima penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">26</span></div>
+      <div class="text xlong">Duello fra un giocatore e un altro giocatore, chi ha le mani più grandi riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">27</span></div>
+      <div class="text long">Un giocatore ricevi una penalità senza poter usare le mani</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">28</span></div>
+      <div class="text long">Un giocatore racconta un aneddoto su uno dei giocatori o riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">29</span></div>
+      <div class="text">Mani in alto! L’ultima persona riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">30</span></div>
+      <div class="text long">Basta telefoni! La prima persona a consultare il proprio smartphone riceve 10 penalità.</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">31</span></div>
+      <div class="text xlong">Un giocatore, ricevi il numero di penalità che vuoi. un altro giocatore dovrà riceverne il doppio</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">32</span></div>
+      <div class="text long">Obbligo o verità, un giocatore sceglie un obbligo o una verità per un altro giocatore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">33</span></div>
+      <div class="text xlong">Costruiamo legami, un giocatore e un altro giocatore si fanno un batti pugno che ricorderanno a vita</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">34</span></div>
+      <div class="text long">Quelli che riescono a toccarsi il naso con la lingua distribuiscono una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">35</span></div>
+      <div class="text">I single fanno ricevere una penalità a una sola persona</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">36</span></div>
+      <div class="text long">Le persone impegnate fanno ricevere una penalità ad un solo giocatore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">37</span></div>
+      <div class="text long">Un giocatore dai un bacio sulle chiappe di un altro giocatore o ricevi una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">38</span></div>
+      <div class="text long">La prima persona a tirar fuori un preservativo distribuisce una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">39</span></div>
+      <div class="text long">L’ultima persona ad alzare i piedi da terra riceve una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">40</span></div>
+      <div class="text xlong">Un giocatore, nomina un accessorio (cintura, infradito, smalto...). Le persone che indossano questo accessorio ricevono una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">41</span></div>
+      <div class="text xlong">Foto ricordo, un giocatore e un altro giocatore si fanno un selfie facendo gli occhi storti</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">42</span></div>
+      <div class="text long">Un giocatore aggiungi del ghiaccio nel bicchiere di un altro giocatore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">43</span></div>
+      <div class="text long">Un giocatore e un altro giocatore, ricevete assieme una penalità</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">44</span></div>
+      <div class="text long">A turno aggiungete qualcosa nel vostro bicchiere, comincia un giocatore</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#8A5A1E">
+      
+      <div class="glyph">◆</div>
+      <div class="band"><span>PICOLO</span><span class="num">45</span></div>
+      <div class="text xlong">Gioco dell’acchiappino fino al termine del gioco! L’acchiappino tocca un giocatore che riceve una penalità e che diventa acchiappino a sua volta, così di seguito. È un giocatore l’acchiappino</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div>
+<div class="cover" style="--accent:#2E5A4F">
+  <div class="shade"></div>
+  <div class="glyph">?</div>
+  <div class="badge"><div class="n">Picolo Quiz</div><div class="t">picoboom party</div></div>
+  <div class="top">
+    <div class="kicker">Picoboom · Serata completa</div>
+    <h1>Picolo Quiz</h1>
+    <div class="sub">Domande a squadre: la squadra che indovina per prima si prende la posta.</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="meta"><span>36 carte</span><span>stampa A4 · ritaglia sulle linee</span><span>picoboom.party</span></div>
+  </div>
+</div><div class="sheet">
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">01</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il cognome materno di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">02</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Con un margine di 5, qual è il numero di conquiste di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">03</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Con un margine di 1cm, qual è la taglia di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">04</span></div>
+      <div class="text long">La tua squadra, domanda con una penalità in gioco: In che città è nato(a) un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">05</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il genere letterario preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">06</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è la parte del corpo che un giocatore guarda di più in generale?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">07</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è l’animale preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">08</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il numero di scarpe di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">09</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il gusto di gelato preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">10</span></div>
+      <div class="text long">La tua squadra, domanda con una penalità in gioco: Dove canta un giocatore più spesso?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">11</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è la mano dominante di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">12</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è la data di nascita di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">13</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il segno zodiacale di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">14</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è la birra preferita di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">15</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il colore preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">16</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è l’alcolico preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">17</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il piatto preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">18</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il dolce preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">19</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il nome dell’ultimo(a) ex di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">20</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è la stagione preferita di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">21</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è l’indirizzo (la via) dove abita un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">22</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è la più grande qualità di un giocatore dal suo punto di vista?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">23</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Con un margine di 200g, quanto pesava un giocatore quando è nato(a)?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">24</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il giorno preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">25</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il mese preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">26</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: A quando risale l’ultima masturb**ione di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">27</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: A quando risale l’ultima volta in cui un giocatore è andato(a) al ristorante?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div><div class="sheet">
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">28</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: un giocatore preferisce il salato o il dolce?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">29</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: un giocatore preferisce lo sciroppo alla menta o alla granatina?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">30</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: un giocatore preferisce la pizza o il kebab?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">31</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: un giocatore preferisce la sod*mia o il pompino?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">32</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è la marca di profumo preferita di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">33</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è il gioiello preferito di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">34</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Qual è la taglia del costume di un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">35</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: A che età ha dato un giocatore il suo primo bacio sulla bocca?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="card" style="--accent:#2E5A4F">
+      
+      <div class="glyph">?</div>
+      <div class="band"><span>QUIZ A SQUADRE</span><span class="num">36</span></div>
+      <div class="text xlong">La tua squadra, domanda con una penalità in gioco: Dove piacerebbe trascorrere le prossime vacanze a un giocatore?</div>
+      <div class="foot"><span>picoboom party</span><span class="dots"><i></i><i></i><i></i></span></div>
+    </div></div></body></html>
