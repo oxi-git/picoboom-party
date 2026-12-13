@@ -64,6 +64,10 @@ header{
 .toggle.on{border-color:var(--accent); color:#fff}
 .toggle.on .dot{background:var(--accent)}
 .toggle.on .dot::after{left:16px; background:#fff}
+.toggle .lbl{min-width:19px; text-align:center}
+
+/* give the header room so the switch never crowds the status bar icons */
+header{padding-right:24px}
 
 /* ---------- mode tabs ---------- */
 nav{
@@ -92,10 +96,7 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 .subtitle{font-family:var(--ui); font-size:12.5px; line-height:1.45; color:#8d8674;
   text-align:center; max-width:300px; letter-spacing:.1px; flex:0 0 auto;
   margin-top:2px}
-.progress{position:absolute; top:0; left:20px; right:20px; height:2px;
-  border-radius:2px; background:#2b2820; overflow:hidden; pointer-events:none}
-.progress i{display:block; height:100%; width:0; background:var(--accent);
-  border-radius:2px; transition:width .3s ease}
+/* deck progress lives inside the Pesca button (see .btn.primary .fill) */
 
 /* the deck takes the free space and the card grows with it, so there is no
    dead gap between the tabs and the card on tall screens */
@@ -162,8 +163,15 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 .actions{
   position:relative; z-index:3; flex:0 0 auto;
   display:flex; align-items:center; gap:10px;
-  padding:18px 20px 16px;
+  padding:56px 20px 18px;
+  background:linear-gradient(180deg, transparent 0, var(--bg) 34px);
 }
+.counter{
+  position:absolute; top:23px; left:0; right:0; text-align:center;
+  font-family:var(--ui); color:#a9a191; font-size:11px; letter-spacing:.9px;
+  line-height:1; text-transform:uppercase; pointer-events:none;
+  text-shadow:0 1px 8px var(--bg)}
+.counter b{color:#e8e2d4; font-weight:600}
 .btn{
   font-family:var(--ui); font-weight:700; letter-spacing:1px; text-transform:uppercase;
   font-size:14px; cursor:pointer; border:none; border-radius:16px;
@@ -171,15 +179,13 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
   display:flex; align-items:center; justify-content:center; gap:9px;
   -webkit-user-select:none; user-select:none}
 .btn:active{transform:scale(.975)}
-.btn.primary{flex:1; background:var(--accent); color:#fff;
+.btn.primary{position:relative; overflow:hidden; flex:1; background:var(--accent); color:#fff;
   box-shadow:0 14px 30px -14px var(--accent); font-size:15px; letter-spacing:1.4px}
+.btn.primary .fill{position:absolute; left:0; bottom:0; height:2px; width:0;
+  background:#fff; opacity:.45; border-radius:0 2px 2px 0;
+  transition:width .3s ease; pointer-events:none}
 .btn.ghost{width:56px; flex:0 0 56px; background:var(--panel); color:#c8c0ae;
   border:1px solid var(--panel-line); font-size:19px; letter-spacing:0}
-.counter{
-  position:absolute; top:6px; left:0; right:0; text-align:center;
-  font-family:var(--ui); color:#7d7666; font-size:10px; letter-spacing:.8px;
-  text-transform:uppercase; pointer-events:none}
-.counter b{color:#a79f8c; font-weight:600}
 
 /* ---------- desktop / wide ---------- */
 @media (min-width:720px){
@@ -195,8 +201,9 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
   .card .today{font-size:clamp(19px,5vw,26px); padding:8px 0 14px}
   .card{padding:18px 20px 14px 24px}
   .btn{min-height:50px}
+  .actions{padding:44px 20px 12px}
+  .counter{top:17px}
   .subtitle{display:none}
-  .card-deck{min-height:min(44dvh, 260px)}
 }
 @media(prefers-reduced-motion:reduce){ .card{transition:none} }
 
@@ -207,8 +214,8 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 <body>
 <header>
   <div class="brand">Picoboom <span>party</span></div>
-  <div class="toggle" id="hotToggle" role="switch" aria-checked="false" aria-label="Aggiungi le carte piccanti">
-    <span class="dot"></span><span>HOT</span>
+  <div class="toggle" id="hotToggle" role="switch" aria-checked="false" aria-label="Mostra le carte 18+">
+    <span class="dot"></span><span class="lbl">18+</span>
   </div>
 </header>
 
@@ -228,9 +235,8 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 
 <div class="actions">
   <div class="counter" id="counter">—</div>
-  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
   <button class="btn ghost" id="shuffle" aria-label="Rimescola il mazzo">↻</button>
-  <button class="btn primary" id="draw">Pesca</button>
+  <button class="btn primary" id="draw">Pesca<i class="fill" id="bar"></i></button>
 </div>
 
 <script>
@@ -259,7 +265,7 @@ function buildPool(){
 }
 
 function updateCounter(){
-  counterEl.innerHTML = '<b>' + state.pool.length + '</b> carte' + (state.hot ? ' · HOT' : '');
+  counterEl.innerHTML = '<b>' + state.pool.length + '</b> carte' + (state.hot ? ' · 18+' : '');
 }
 
 function updateProgress(){
