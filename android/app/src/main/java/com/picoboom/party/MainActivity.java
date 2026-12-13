@@ -3,7 +3,6 @@ package com.picoboom.party;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
-import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -24,12 +23,15 @@ import androidx.webkit.WebViewAssetLoader;
  *
  * The game lives at assets/web/game.html and is served through
  * WebViewAssetLoader over https://appassets.androidplatform.net/ so
- * localStorage, requestAnimationFrame and CSP behave as on a real origin
- * (plain file:// URLs are restricted on modern WebView versions).
+ * localStorage and requestAnimationFrame behave as on a real origin (plain
+ * file:// URLs are restricted on modern WebView versions).
  *
- * Edge-to-edge is handled by feeding the real system-bar insets to the page as
- * CSS custom properties, so the HTML can keep its own safe-area padding instead
- * of being blindly offset (which pushed content under the status bar).
+ * Layout is edge-to-edge only for the system bars' colour; if the page were
+ * drawn underneath them the header would sit below the clock. The page's
+ * available height is therefore reduced by the real system-bar insets and the
+ * inset sizes are exposed both as CSS variables and as a viewport unit
+ * (--vh), so every section is laid out inside one predictable box instead of
+ * padding each section by hand.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -42,10 +44,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // Bars stay transparent (dark page background shows through) but the
+        // page content is never placed underneath them.
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
                 .setAppearanceLightStatusBars(false);
         WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
@@ -104,10 +107,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Push the real inset sizes into the page so its CSS can apply padding with
-     * env() fallbacks overridden by these values. Also reports the display
-     * cutout and the navigation bar, which differ between gesture and 3-button
-     * navigation.
+     * Reserve the status bar, navigation bar and cutout out of the WebView's
+     * own height, and hand their exact sizes to the page.
      */
     private void applyInsetsToPage() {
         ViewCompat.setOnApplyWindowInsetsListener(webView, (v, windowInsets) -> {
@@ -116,21 +117,28 @@ public class MainActivity extends AppCompatActivity {
             Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
 
             int bottom = Math.max(bars.bottom, ime.bottom);
+            v.setPadding(bars.left, bars.top, bars.right, bottom);
 
-            String js = "javascript:(function(){"
-                    + "var s=document.documentElement.style;"
-                    + "s.setProperty('--inset-top','" + bars.top + "px');"
-                    + "s.setProperty('--inset-right','" + bars.right + "px');"
-                    + "s.setProperty('--inset-bottom','" + bottom + "px');"
-                    + "s.setProperty('--inset-left','" + bars.left + "px');"
-                    + "s.setProperty('--kb-open','" + (ime.bottom > 0 ? "1" : "0") + "');"
-                    + "window.dispatchEvent(new Event('appinsets'));"
-                    + "})()";
-            v.post(() -> webView.evaluateJavascript(js, null));
+            // Height of the padded area: recomputed on every dispatch because
+            // the keyboard and the navigation mode can both change it.
+            webView.post(() -> {
+                int avail = webView.getHeight() - webView.getPaddingTop()
+                        - webView.getPaddingBottom();
+                String js = "javascript:(function(){"
+                        + "var r=document.documentElement.style;"
+                        + "r.setProperty('--inset-top','" + bars.top + "px');"
+                        + "r.setProperty('--inset-right','" + bars.right + "px');"
+                        + "r.setProperty('--inset-bottom','" + bottom + "px');"
+                        + "r.setProperty('--inset-left','" + bars.left + "px');"
+                        + "r.setProperty('--vh','" + avail + "px');"
+                        + "window.dispatchEvent(new Event('appinsets'));"
+                        + "})()";
+                webView.evaluateJavascript(js, null);
+            });
 
-            // Do not consume: the system bars stay transparent and the page
-            // itself accounts for them through the custom properties.
-            return windowInsets;
+            // Consumed: the padding above already keeps content out of the
+            // bars, so AppCompat must not add its own offset on top.
+            return WindowInsetsCompat.CONSUMED;
         });
         webView.requestApplyInsets();
     }

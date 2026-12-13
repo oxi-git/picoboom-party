@@ -13,9 +13,10 @@
   --paper:#f4f1e7; --card:#fcfaf4; --ink:#1e1c17; --ink-soft:#726b5c;
   --line:#ddd6c6; --accent:#1b4d5c; --accent-soft:#eae5d8;
   --bg:#15140f; --panel:#211f18; --panel-line:#36332a;
-  /* Native (MainActivity) overrides these with real system-bar insets. */
-  --inset-top:env(safe-area-inset-top, 0px);
-  --inset-bottom:env(safe-area-inset-bottom, 0px);
+  /* In the Android host the WebView is already inset by the system bars, so
+     these stay 0. They only matter when the page is opened in a browser. */
+  --inset-top:0px;
+  --inset-bottom:0px;
   --inset-left:env(safe-area-inset-left, 0px);
   --inset-right:env(safe-area-inset-right, 0px);
   --ui:"Golos Text","SF Pro Text","Helvetica Neue",Arial,sans-serif;
@@ -28,6 +29,7 @@ body{
   background:var(--bg); color:var(--paper);
   height:100dvh; height:100vh; overflow:hidden;
   display:flex; flex-direction:column;
+  padding-left:var(--inset-left); padding-right:var(--inset-right);
   -webkit-font-smoothing:antialiased;
   -webkit-user-select:none; user-select:none;
   -webkit-touch-callout:none;
@@ -36,19 +38,16 @@ body{
 @supports (height:100dvh){ body{height:100dvh} }
 /* ambient accent glow, subtle */
 body::before{
-  content:""; position:fixed; inset:-30% -20%; z-index:0;
-  background:radial-gradient(60% 45% at 70% 10%, var(--accent) 0%, transparent 62%);
-  opacity:.17; transition:background .55s ease; pointer-events:none;
+  content:""; position:fixed; inset:0; z-index:0;
+  background:radial-gradient(75% 40% at 50% 0%, var(--accent) 0%, transparent 70%);
+  opacity:.10; transition:background .55s ease; pointer-events:none;
 }
 
 /* ---------- header ---------- */
 header{
   position:relative; z-index:3; flex:0 0 auto;
   display:flex; align-items:center; justify-content:space-between; gap:12px;
-  padding:calc(10px + var(--inset-top))
-          calc(16px + var(--inset-right)) 10px
-          calc(16px + var(--inset-left));
-  background:linear-gradient(var(--bg) 62%, transparent);
+  padding:14px 20px 12px;
 }
 .brand{display:flex; align-items:baseline; gap:8px; font-family:var(--ui);
   font-weight:700; letter-spacing:.4px; font-size:15px; text-transform:uppercase; line-height:1}
@@ -70,40 +69,38 @@ header{
 nav{
   position:relative; z-index:3; flex:0 0 auto;
   display:flex; gap:7px; overflow-x:auto; scrollbar-width:none;
-  padding:2px 0;
+  padding:10px 20px 12px;
   font-family:var(--ui);
-  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
-          mask-image:linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+  -webkit-overflow-scrolling:touch;
 }
 nav::-webkit-scrollbar{display:none}
 nav button{
-  font:inherit; font-size:12.5px; font-weight:600; letter-spacing:.2px;
+  font:inherit; font-size:13px; font-weight:600; letter-spacing:.1px;
   background:var(--panel); border:1px solid var(--panel-line); color:#a49c8a;
-  padding:8px 14px; border-radius:999px; white-space:nowrap; flex:0 0 auto;
-  min-height:36px;
+  padding:0 15px; border-radius:999px; white-space:nowrap; flex:0 0 auto;
+  height:36px;
   transition:background .18s, color .18s, border-color .18s}
-nav button:first-child{margin-left:calc(20px + var(--inset-left))}
-nav button:last-child{margin-right:calc(20px + var(--inset-right))}
 nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card); font-weight:700}
 
 /* ---------- stage ---------- */
 .stage{
   position:relative; z-index:2; flex:1 1 auto; min-height:0;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:14px;
-  padding:6px calc(18px + var(--inset-right)) calc(4px + 2.5dvh)
-            calc(18px + var(--inset-left));
+  gap:16px;
+  padding:min(5dvh, 34px) 20px min(4dvh, 26px);
 }
-.subtitle{font-family:var(--ui); font-size:12px; line-height:1.4; color:#8d8674;
-  text-align:center; max-width:320px; letter-spacing:.1px; flex:0 0 auto}
-.progress{position:absolute; top:0; left:calc(20px + var(--inset-left));
-  right:calc(20px + var(--inset-right)); height:2px; border-radius:2px;
-  background:#2b2820; overflow:hidden; pointer-events:none}
+.subtitle{font-family:var(--ui); font-size:12.5px; line-height:1.45; color:#8d8674;
+  text-align:center; max-width:300px; letter-spacing:.1px; flex:0 0 auto;
+  margin-top:2px}
+.progress{position:absolute; top:0; left:20px; right:20px; height:2px;
+  border-radius:2px; background:#2b2820; overflow:hidden; pointer-events:none}
 .progress i{display:block; height:100%; width:0; background:var(--accent);
   border-radius:2px; transition:width .3s ease}
 
-.card-deck{position:relative; width:100%; max-width:430px;
-  flex:0 0 auto; min-height:min(50dvh, 300px); max-height:74dvh;
+/* the deck takes the free space and the card grows with it, so there is no
+   dead gap between the tabs and the card on tall screens */
+.card-deck{position:relative; width:100%; max-width:420px;
+  flex:0 0 auto;
   display:flex; flex-direction:column;
   isolation:isolate}
 
@@ -117,7 +114,7 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 .card-deck::after{transform:translateY(6px) scale(.978)}
 
 .card{
-  position:relative; width:100%; flex:1 1 auto; min-height:0;
+  position:relative; width:100%; flex:0 0 auto;
   background:var(--card); color:var(--ink);
   border-radius:20px; padding:22px 24px 18px 28px;
   display:flex; flex-direction:column;
@@ -137,14 +134,16 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 
 .card .today{flex:0 0 auto; display:block;
   min-height:0; overflow:hidden;
-  font-size:clamp(23px,6.4vw,34px); line-height:1.16; font-weight:500;
-  letter-spacing:-.35px; text-wrap:balance; hyphens:none;
-  padding:20px 0 26px}
+  font-size:clamp(27px,7.6vw,38px); line-height:1.14; font-weight:500;
+  letter-spacing:-.5px; text-wrap:balance; hyphens:none;
+  padding:22px 0 26px}
 .card .today.long{padding-top:16px}
 .card .today.xlong{padding-top:12px}
-.card .today.long{font-size:clamp(19px,5vw,27px); line-height:1.2; letter-spacing:-.2px}
-.card .today.xlong{font-size:clamp(16px,4.1vw,21px); line-height:1.28; letter-spacing:0}
-.card .spacer{flex:1 1 auto; min-height:0}
+.card .today.long{font-size:clamp(22px,6vw,30px); line-height:1.19; letter-spacing:-.3px}
+.card .today.xlong{font-size:clamp(18px,4.9vw,24px); line-height:1.26; letter-spacing:-.1px}
+/* no leftover white between the quote and the footer: the band stays at the
+   bottom, the text block keeps the rest */
+.card .spacer{display:none}
 
 .card .glyph{position:absolute; right:6px; bottom:-6px; font-size:104px; line-height:1;
   color:var(--accent); opacity:.055; pointer-events:none; font-weight:500}
@@ -163,10 +162,7 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 .actions{
   position:relative; z-index:3; flex:0 0 auto;
   display:flex; align-items:center; gap:10px;
-  padding:20px calc(20px + var(--inset-right))
-          calc(14px + var(--inset-bottom))
-          calc(20px + var(--inset-left));
-  background:linear-gradient(transparent, var(--bg) 42%);
+  padding:18px 20px 16px;
 }
 .btn{
   font-family:var(--ui); font-weight:700; letter-spacing:1px; text-transform:uppercase;
@@ -180,7 +176,7 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 .btn.ghost{width:56px; flex:0 0 56px; background:var(--panel); color:#c8c0ae;
   border:1px solid var(--panel-line); font-size:19px; letter-spacing:0}
 .counter{
-  position:absolute; top:9px; left:0; right:0; text-align:center;
+  position:absolute; top:6px; left:0; right:0; text-align:center;
   font-family:var(--ui); color:#7d7666; font-size:10px; letter-spacing:.8px;
   text-transform:uppercase; pointer-events:none}
 .counter b{color:#a79f8c; font-weight:600}
@@ -192,11 +188,15 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
   .btn.primary{max-width:none}
   .card .today{font-size:clamp(26px,3vw,36px)}
 }
-@media (max-height:680px){
-  .card .today{font-size:clamp(19px,5vw,26px); padding:6px 0 16px}
+@media (max-height:700px){
+  header{padding:10px 20px 8px}
+  nav{padding:8px 20px 10px}
+  .stage{gap:10px; padding:2px 20px 6px}
+  .card .today{font-size:clamp(19px,5vw,26px); padding:8px 0 14px}
   .card{padding:18px 20px 14px 24px}
   .btn{min-height:50px}
   .subtitle{display:none}
+  .card-deck{min-height:min(44dvh, 260px)}
 }
 @media(prefers-reduced-motion:reduce){ .card{transition:none} }
 
@@ -309,8 +309,19 @@ function selectMode(key){
 }
 
 function fitCard(t){
-  const L = t.length;
-  textEl.className = 'today' + (L>90?' xlong':L>55?' long':'');
+  // The card grows with its text, so there is no fixed box to overflow.
+  // Decide the size class from the rendered line count instead: the card
+  // should fill a comfortable part of the screen, not collapse on a one-liner.
+  textEl.className = 'today';
+  const vh = window.innerHeight;
+  const lines = Math.round(textEl.scrollHeight / parseFloat(getComputedStyle(textEl).lineHeight));
+  const tall = cardEl.getBoundingClientRect().height;
+  if (tall > vh * 0.46 || lines > 6) {
+    textEl.className = 'today long';
+  }
+  if (cardEl.getBoundingClientRect().height > vh * 0.5 || lines > 8) {
+    textEl.className = 'today xlong';
+  }
 }
 
 function showCard(animate=true){
