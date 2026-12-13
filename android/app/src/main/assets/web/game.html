@@ -50,10 +50,9 @@ header{
           calc(16px + var(--inset-left));
   background:linear-gradient(var(--bg) 62%, transparent);
 }
-.brand{display:flex; align-items:baseline; gap:7px; font-family:var(--ui);
+.brand{display:flex; align-items:baseline; gap:8px; font-family:var(--ui);
   font-weight:700; letter-spacing:.4px; font-size:15px; text-transform:uppercase; line-height:1}
-.brand b{color:var(--accent); font-weight:800}
-.brand span{font-weight:500; opacity:.55; letter-spacing:1.2px; font-size:10px}
+.brand span{font-weight:500; opacity:.5; letter-spacing:1.6px; font-size:9.5px}
 
 .toggle{font-family:var(--ui); font-size:10.5px; font-weight:700; letter-spacing:1.2px;
   text-transform:uppercase; color:#cfc7b5; cursor:pointer;
@@ -71,61 +70,87 @@ header{
 nav{
   position:relative; z-index:3; flex:0 0 auto;
   display:flex; gap:7px; overflow-x:auto; scrollbar-width:none;
-  padding:2px calc(16px + var(--inset-right)) 0
-            calc(16px + var(--inset-left));
+  padding:2px 0;
   font-family:var(--ui);
+  -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+          mask-image:linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
 }
 nav::-webkit-scrollbar{display:none}
 nav button{
   font:inherit; font-size:12.5px; font-weight:600; letter-spacing:.2px;
   background:var(--panel); border:1px solid var(--panel-line); color:#a49c8a;
   padding:8px 14px; border-radius:999px; white-space:nowrap; flex:0 0 auto;
-  min-height:36px; transition:background .18s, color .18s, border-color .18s}
+  min-height:36px;
+  transition:background .18s, color .18s, border-color .18s}
+nav button:first-child{margin-left:calc(20px + var(--inset-left))}
+nav button:last-child{margin-right:calc(20px + var(--inset-right))}
 nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card); font-weight:700}
 
 /* ---------- stage ---------- */
 .stage{
   position:relative; z-index:2; flex:1 1 auto; min-height:0;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:18px;
-  padding:4px calc(20px + var(--inset-right)) 4px
-            calc(20px + var(--inset-left));
+  gap:14px;
+  padding:6px calc(18px + var(--inset-right)) calc(4px + 2.5dvh)
+            calc(18px + var(--inset-left));
 }
-.subtitle{font-family:var(--ui); font-size:12.5px; line-height:1.4; color:#8d8674;
-  text-align:center; max-width:320px; letter-spacing:.1px}
+.subtitle{font-family:var(--ui); font-size:12px; line-height:1.4; color:#8d8674;
+  text-align:center; max-width:320px; letter-spacing:.1px; flex:0 0 auto}
+.progress{position:absolute; top:0; left:calc(20px + var(--inset-left));
+  right:calc(20px + var(--inset-right)); height:2px; border-radius:2px;
+  background:#2b2820; overflow:hidden; pointer-events:none}
+.progress i{display:block; height:100%; width:0; background:var(--accent);
+  border-radius:2px; transition:width .3s ease}
+
 .card-deck{position:relative; width:100%; max-width:430px;
-  height:100%; max-height:min(100%, 46dvh); isolation:isolate}
+  flex:0 0 auto; min-height:min(50dvh, 300px); max-height:74dvh;
+  display:flex; flex-direction:column;
+  isolation:isolate}
+
+/* stacked cards peeking out under the live one */
+.card-deck::before,.card-deck::after{
+  content:""; position:absolute; inset:0; border-radius:20px;
+  background:#e6e0d0; z-index:-2;
+  border:1px solid rgba(0,0,0,.06);
+}
+.card-deck::before{transform:translateY(11px) scale(.955)}
+.card-deck::after{transform:translateY(6px) scale(.978)}
+
 .card{
-  position:absolute; inset:0;
+  position:relative; width:100%; flex:1 1 auto; min-height:0;
   background:var(--card); color:var(--ink);
-  border-radius:22px; padding:26px 24px 20px;
-  display:flex; flex-direction:column; justify-content:space-between;
-  box-shadow:0 26px 60px -26px rgba(0,0,0,.85);
+  border-radius:20px; padding:22px 24px 18px 28px;
+  display:flex; flex-direction:column;
+  border:1px solid rgba(0,0,0,.07);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.9), 0 2px 0 rgba(255,255,255,.55) inset;
   overflow:hidden; transform-origin:50% 60%;
   transition:transform .42s cubic-bezier(.2,.85,.2,1), opacity .3s ease;
   will-change:transform, opacity;
 }
-.card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:9px; background:var(--accent)}
-.stack::before,.stack::after{content:""; position:absolute; inset:0; background:var(--card);
-  border-radius:22px; z-index:-1}
-.stack::before{transform:translateY(7px) scale(.975); opacity:.40}
-.stack::after{transform:translateY(13px) scale(.95); opacity:.22}
+.card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:var(--accent)}
 
 .card .topband{display:flex; align-items:baseline; justify-content:space-between;
-  font-family:var(--ui); font-size:10px; font-weight:700; letter-spacing:2px;
-  text-transform:uppercase; color:var(--accent); padding-left:8px}
+  font-family:var(--ui); font-size:9.5px; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--accent); flex:0 0 auto;
+  padding-bottom:10px}
 .card .topband .idx{color:var(--ink-soft); font-weight:600; letter-spacing:1px}
-.card .today{flex:1; display:flex; align-items:center; padding-left:8px;
-  font-size:clamp(21px,5.6vw,31px); line-height:1.18; font-weight:500;
-  letter-spacing:-.2px; text-wrap:balance; hyphens:none; overflow:hidden;
-  min-height:0}
-.card .today.long{font-size:clamp(17px,4.3vw,25px)}
-.card .today.xlong{font-size:clamp(15px,3.7vw,20px)}
-.card .glyph{position:absolute; right:8px; bottom:2px; font-size:120px; line-height:1;
-  color:var(--accent); opacity:.06; pointer-events:none; font-weight:500}
+
+.card .today{flex:0 0 auto; display:block;
+  min-height:0; overflow:hidden;
+  font-size:clamp(23px,6.4vw,34px); line-height:1.16; font-weight:500;
+  letter-spacing:-.35px; text-wrap:balance; hyphens:none;
+  padding:20px 0 26px}
+.card .today.long{padding-top:16px}
+.card .today.xlong{padding-top:12px}
+.card .today.long{font-size:clamp(19px,5vw,27px); line-height:1.2; letter-spacing:-.2px}
+.card .today.xlong{font-size:clamp(16px,4.1vw,21px); line-height:1.28; letter-spacing:0}
+.card .spacer{flex:1 1 auto; min-height:0}
+
+.card .glyph{position:absolute; right:6px; bottom:-6px; font-size:104px; line-height:1;
+  color:var(--accent); opacity:.055; pointer-events:none; font-weight:500}
 .card .botband{display:flex; align-items:center; justify-content:space-between;
   font-family:var(--ui); font-size:9px; letter-spacing:1.6px; text-transform:uppercase;
-  color:var(--ink-soft); padding-left:8px}
+  color:var(--ink-soft); flex:0 0 auto; margin-top:auto; padding-top:14px}
 .card .botband .dots{display:flex; gap:4px}
 .card .botband .dots i{width:4px; height:4px; border-radius:50%; background:var(--accent); opacity:.7}
 .card .adult{position:absolute; top:22px; right:22px; z-index:2;
@@ -138,7 +163,7 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 .actions{
   position:relative; z-index:3; flex:0 0 auto;
   display:flex; align-items:center; gap:10px;
-  padding:12px calc(20px + var(--inset-right))
+  padding:20px calc(20px + var(--inset-right))
           calc(14px + var(--inset-bottom))
           calc(20px + var(--inset-left));
   background:linear-gradient(transparent, var(--bg) 42%);
@@ -155,21 +180,23 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 .btn.ghost{width:56px; flex:0 0 56px; background:var(--panel); color:#c8c0ae;
   border:1px solid var(--panel-line); font-size:19px; letter-spacing:0}
 .counter{
-  position:absolute; top:-2px; left:0; right:0; text-align:center;
+  position:absolute; top:9px; left:0; right:0; text-align:center;
   font-family:var(--ui); color:#7d7666; font-size:10px; letter-spacing:.8px;
   text-transform:uppercase; pointer-events:none}
 .counter b{color:#a79f8c; font-weight:600}
 
 /* ---------- desktop / wide ---------- */
 @media (min-width:720px){
-  .card-deck{max-width:460px; max-height:min(62dvh,580px)}
+  .card-deck{max-width:460px}
   .actions{max-width:520px; margin:0 auto; width:100%}
   .btn.primary{max-width:none}
+  .card .today{font-size:clamp(26px,3vw,36px)}
 }
-@media (max-height:640px){
-  .card .today{font-size:clamp(18px,4.6vw,24px)}
-  .card{padding:20px 20px 16px}
+@media (max-height:680px){
+  .card .today{font-size:clamp(19px,5vw,26px); padding:6px 0 16px}
+  .card{padding:18px 20px 14px 24px}
   .btn{min-height:50px}
+  .subtitle{display:none}
 }
 @media(prefers-reduced-motion:reduce){ .card{transition:none} }
 
@@ -179,7 +206,7 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 </head>
 <body>
 <header>
-  <div class="brand">Picoboom <b>·</b> <span>gioca</span></div>
+  <div class="brand">Picoboom <span>party</span></div>
   <div class="toggle" id="hotToggle" role="switch" aria-checked="false" aria-label="Aggiungi le carte piccanti">
     <span class="dot"></span><span>HOT</span>
   </div>
@@ -188,7 +215,7 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 <nav id="nav" aria-label="Modalità di gioco"></nav>
 
 <main class="stage">
-  <div class="card-deck stack" id="deck">
+  <div class="card-deck" id="deck">
     <div class="card" id="card">
       <div class="topband"><span id="band">VERITÀ</span><span class="idx" id="idx">01</span></div>
       <div class="today" id="text">Pesca la prima carta.</div>
@@ -201,6 +228,7 @@ nav button.sel{background:var(--card); color:var(--ink); border-color:var(--card
 
 <div class="actions">
   <div class="counter" id="counter">—</div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
   <button class="btn ghost" id="shuffle" aria-label="Rimescola il mazzo">↻</button>
   <button class="btn primary" id="draw">Pesca</button>
 </div>
@@ -226,7 +254,17 @@ function buildPool(){
   if(state.hot) pool = pool.concat(d.hot);
   state.pool = shuffle(pool);
   state.cursor = 0;
+  updateCounter();
+  updateProgress();
+}
+
+function updateCounter(){
   counterEl.innerHTML = '<b>' + state.pool.length + '</b> carte' + (state.hot ? ' · HOT' : '');
+}
+
+function updateProgress(){
+  const pct = state.pool.length ? (state.cursor / state.pool.length) * 100 : 0;
+  el('bar').style.width = pct.toFixed(1) + '%';
 }
 
 function renderNav(){
@@ -236,8 +274,23 @@ function renderNav(){
     const b = document.createElement('button');
     b.textContent = m.label;
     if(m.key===state.mode){ b.className='sel'; b.setAttribute('aria-current','true'); }
-    b.onclick = ()=>{ selectMode(m.key); b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); };
+    b.onclick = ()=>selectMode(m.key);
     nav.appendChild(b);
+  });
+  centerNav();
+}
+
+/* keep the active tab centred in the strip, horizontally only */
+function centerNav(){
+  requestAnimationFrame(()=>{
+    const b = nav.querySelector('button.sel');
+    if(!b) return;
+    const navBox = nav.getBoundingClientRect();
+    const box = b.getBoundingClientRect();
+    // current position of the button's left edge inside the scrolled strip
+    const leftInStrip = (box.left - navBox.left) + nav.scrollLeft;
+    const target = leftInStrip - (nav.clientWidth - box.width) / 2;
+    nav.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
   });
 }
 
@@ -267,6 +320,7 @@ function showCard(animate=true){
   if(!animate){
     textEl.textContent = t; fitCard(t);
     idxEl.textContent = String(state.cursor).padStart(2,'0');
+    updateProgress();
     return;
   }
   if(state.busy) return;
@@ -275,6 +329,7 @@ function showCard(animate=true){
   setTimeout(()=>{
     textEl.textContent = t; fitCard(t);
     idxEl.textContent = String(state.cursor).padStart(2,'0');
+    updateProgress();
     cardEl.classList.remove('out');
     setTimeout(()=>{ state.busy = false; }, 160);
   }, 220);
